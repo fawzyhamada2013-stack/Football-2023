@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية المتحدين | منصة فوزي_حماده</title>
+    <style>
+        :root {
+            --primary-color: #ff0055;
+            --secondary-color: #00f0ff;
+            --bg-dark: #0a0c10;
+            --bg-card: #141822;
+            --text-light: #f5f6f8;
+            --text-muted: #8a99ad;
+            --accent-glow: rgba(255, 0, 85, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--bg-card), var(--bg-dark));
+            border-bottom: 2px solid var(--primary-color);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            background-color: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .logo-text h1 {
+            font-size: 24px;
+            background: linear-gradient(to left, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .btn-youtube {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-youtube:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(20, 24, 34, 0.85), rgba(20, 24, 34, 0.95)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80') no-repeat center/cover;
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            border: 1px solid rgba(255, 0, 85, 0.2);
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .hero-section h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .hero-section p {
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 25px auto;
+            font-size: 16px;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .grid-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .card-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .challenge-box {
+            background: linear-gradient(135deg, rgba(255,0,85,0.1), rgba(0,240,255,0.05));
+            border: 1px dashed var(--primary-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .question-group {
+            margin-bottom: 20px;
+        }
+
+        .question-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .option-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .option-item input {
+            cursor: pointer;
+        }
+
+        .input-code {
+            width: 100%;
+            padding: 12px;
+            background-color: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            color: #fff;
+            font-family: monospace;
+            font-size: 16px;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .input-code:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+
+        .btn-action {
+            background: linear-gradient(90deg, var(--primary-color), #ff5500);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: opacity 0.3s;
+            margin-top: 20px;
+            text-align: center;
+            display: block;
+        }
+
+        .btn-action:hover {
+            opacity: 0.9;
+        }
+
+        .leaderboard-list {
+            list-style: none;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .rank {
+            font-weight: bold;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .rank-1 { background-color: #ffd700; color: #000; }
+        .rank-2 { background-color: #c0c0c0; color: #000; }
+        .rank-3 { background-color: #cd7f32; color: #000; }
+
+        .score {
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .feedback-message {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <div class="logo-icon">🎮</div>
+            <div class="logo-text">
+                <h1>أكاديمية المتحدين</h1>
+                <p>المنصة التفاعلية الرسمية لـ قناة فوزي_حماده</p>
+            </div>
+        </div>
+        <a href="https://youtube.com" target="_blank" class="btn-youtube">▶ اشترك في القناة</a>
+    </header>
+
+    <div class="container">
+        
+        <section class="hero-section">
+            <h2>حوّل مشاهداتك لجوائز حقيقية!</h2>
+            <p>شاهد فيديو <strong>تحدي العرضيات في Football 2023</strong>، وابحث عن تفاصيل الهدف والرمز السري المخفي لتسجيل نقاطك وتصدر قائمة شرف الأسبوع.</p>
+        </section>
+
+        <div class="grid-layout">
+            
+            <main>
+                <!-- التحدي الأسبوعي النشط -->
+                <div class="card">
+                    <div class="card-title">
+                        <span>🎯</span> تحدي الأسبوع: لغز العرضيات الحاسمة
+                    </div>
+                    <p style="margin-bottom: 15px; color: var(--text-muted);">أجب عن الأسئلة التالية بناءً على ما رأيته في الفيديو الأخير:</p>
+                    
+                    <div class="challenge-box">
+                        
+                        <!-- السؤال الأول بـ 4 خيارات -->
+                        <div class="question-group">
+                            <p class="question-title">السؤال الأول: في أي دقيقة وثانية تم تسجيل الهدف الأجمل من العرضية المتقنة؟</p>
+                            <div class="options-list">
+                                <label class="option-item">
+                                    <input type="radio" name="q1" value="a">
+                                    <span>أ) الدقيقة 02:15</span>
+                                </label>
+                                <label class="option-item">
+                                    <input type="radio" name="q1" value="b">
+                                    <span>ب) الدقيقة 04:40</span>
+                                </label>
+                                <label class="option-item">
+                                    <input type="radio" name="q1" value="c">
+                                    <span>ج) الدقيقة 07:10</span>
+                                </label>
+                                <label class="option-item">
+                                    <input type="radio" name="q1" value="other">
+                                    <span style="color: var(--secondary-color); font-weight: bold;">د) غير ذلك (الخيار الصحيح إذا كان التوقيت مختلفاً)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
+
+                        <!-- السؤال الثاني -->
+                        <div class="question-group">
+                            <p class="question-title">السؤال الثاني: ما هي زاوية الارتفاع الأنسب للعرضية لتمر فوق الحارس وتصل رأس المهاجم مباشرة؟</p>
+                            <div class="options-list">
+                                <label class="option-item">
+                                    <input type="radio" name="q2" value="a">
+                                    <span>أ) زاوية حادة جداً (أقل من 20 درجة)</span>
+                                </label>
+                                <label class="option-item">
+                                    <input type="radio" name="q2" value="b">
+                                    <span>ب) زاوية متوسطة وقوسية (بين 35 إلى 45 درجة)</span>
+                                </label>
+                                <label class="option-item">
+                                    <input type="radio" name="q2" value="c">
+                                    <span>ج) زاوية شاهقة الارتفاع (أكثر من 70 درجة)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
+
+                        <!-- الرمز السري من صندوق الوصف -->
+                        <div class="question-group">
+                            <p class="question-title">🔑 الرمز السري:</p>
+                            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px;">(اكتب الرمز السري المكتوب داخل وصف الفيديو لتأكيد مشاهدتك)</p>
+                            <input type="text" id="secretCode" class="input-code" placeholder="أدخل الرمز السري هنا...">
+                        </div>
+
+                        <button onclick="checkAnswers()" class="btn-action">إرسال الإجابات وتأكيد الاشتراك 🚀</button>
+                        
+                        <div id="feedback" class="feedback-message"></div>
+                    </div>
+                </div>
+            </main>
+
+            <aside>
+                <!-- لوحة المتصدرين لشهر يوليو -->
+                <div class="card">
+                    <div class="card-title">
+                        <span>🏆</span> قائمة متصدري الأسبوع
+                    </div>
+                    <ul class="leaderboard-list">
+                        <li class="leaderboard-item">
+                            <div class="user-info">
+                                <span class="rank rank-1">1</span>
+                                <strong>يوسف_الأسطورة</strong>
+                            </div>
+                            <span class="score">350 نقطة</span>
+                        </li>
+                        <li class="leaderboard-item">
+                            <div class="user-info">
+                                <span class="rank rank-2">2</span>
+                                <strong>كابتن_ميزو</strong>
+                            </div>
+                            <span class="score">280 نقطة</span>
+                        </li>
+                        <li class="leaderboard-item">
+                            <div class="user-info">
+                                <span class="rank rank-3">3</span>
+                                <strong>علي_البطل</strong>
+                            </div>
+                            <span class="score">150 نقطة</span>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>حقوق النشر © 2026 فوزي_حماده. جميع الحقوق محفوظة للمنصة التفاعلية.</p>
+    </footer>
+
+    <script>
+        function checkAnswers() {
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            const secretCode = document.getElementById('secretCode').value.trim();
+            const feedback = document.getElementById('feedback');
+
+            if (!q1 || !q2 || secretCode === "") {
+                feedback.style.backgroundColor = "rgba(255, 0, 85, 0.1)";
+                feedback.style.color = "#ff0055";
+                feedback.style.border = "1px solid #ff0055";
+                feedback.innerText = "⚠️ برجاء الإجابة على جميع الأسئلة وإدخال الرمز السري قبل الإرسال!";
+                feedback.style.display = "block";
+                return;
+            }
+
+            // محاكاة للتحقق الناجح
+            feedback.style.backgroundColor = "rgba(0, 240, 255, 0.1)";
+            feedback.style.color = "#00f0ff";
+            feedback.style.border = "1px solid #00f0ff";
+            feedback.innerText = "🎉 رائع جداً! تم استلام إجاباتك بنجاح. جاري مطابقتها وتحديث نقاطك في لوحة المتصدرين بقناة فوزي_حماده.";
+            feedback.style.display = "block";
+        }
+    </script>
+</body>
+</html>
